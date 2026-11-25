@@ -9,8 +9,8 @@
     <div class="field">
       <label for="url">Long URL</label>
       <input id="url" name="url" type="url" inputmode="url" autocomplete="url" required maxlength="2048"
-        placeholder="https://example.com/a/very/long/path" value="{{.URL}}"
-        {{if .Errors.url}}aria-invalid="true" aria-describedby="url-error"{{end}}>
+        value="{{.URL}}" aria-describedby="url-hint{{if .Errors.url}} url-error{{end}}" {{if .Errors.url}}aria-invalid="true"{{end}}>
+      <p class="hint" id="url-hint">For example https://example.com/a/very/long/path</p>
       {{if .Errors.url}}<p class="error" id="url-error" role="alert">{{.Errors.url}}</p>{{end}}
     </div>
     <div class="field">

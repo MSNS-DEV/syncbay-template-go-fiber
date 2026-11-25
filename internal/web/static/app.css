@@ -111,7 +111,7 @@ h2 { font-size: 1.05rem; }
 .code-link:hover { text-decoration: underline; }
 
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; box-shadow: var(--shadow); margin-bottom: 1rem; min-width: 0; }
-.grid-2 { display: grid; gap: 1rem; grid-template-columns: 2fr 1fr; }
+.grid-2 { display: grid; gap: 1rem; grid-template-columns: 2fr 1fr; margin-bottom: 1rem; }
 .grid-2 .card { margin-bottom: 0; }
 .grid-3 { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); margin-block: 1rem; }
 .grid-3 .card { margin-bottom: 0; }
@@ -124,7 +124,6 @@ input[type="url"], input[type="text"], input[type="password"] {
   width: 100%; font: inherit; color: var(--text); background: var(--bg);
   border: 1px solid var(--border); border-radius: 10px; padding: .7rem .8rem; min-height: 46px;
 }
-input::placeholder { color: color-mix(in srgb, var(--muted) 80%, transparent); }
 input[aria-invalid="true"] { border-color: var(--danger); }
 .alias-input { display: flex; align-items: stretch; }
 .alias-prefix { display: grid; place-items: center; padding-inline: .75rem; background: var(--surface-2); border: 1px solid var(--border); border-right: 0; border-radius: 10px 0 0 10px; color: var(--muted); }
