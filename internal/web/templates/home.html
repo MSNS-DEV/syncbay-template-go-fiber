@@ -1,0 +1,44 @@
+{{define "content"}}{{with .Page}}
+<section class="hero">
+  <h1>Shorten a link</h1>
+  <p class="lead">Short URLs with click analytics and QR codes. No account needed: you get a private edit token to manage your link.</p>
+</section>
+<section class="card" aria-labelledby="create-heading">
+  <h2 id="create-heading" class="visually-hidden">Create a short link</h2>
+  <form method="post" action="/links" class="create-form" novalidate>
+    <div class="field">
+      <label for="url">Long URL</label>
+      <input id="url" name="url" type="url" inputmode="url" autocomplete="url" required maxlength="2048"
+        placeholder="https://example.com/a/very/long/path" value="{{.URL}}"
+        {{if .Errors.url}}aria-invalid="true" aria-describedby="url-error"{{end}}>
+      {{if .Errors.url}}<p class="error" id="url-error" role="alert">{{.Errors.url}}</p>{{end}}
+    </div>
+    <div class="field">
+      <label for="alias">Custom alias <span class="optional">(optional)</span></label>
+      <div class="alias-input">
+        <span class="alias-prefix" aria-hidden="true">/</span>
+        <input id="alias" name="alias" type="text" maxlength="32" autocomplete="off" spellcheck="false"
+          pattern="[A-Za-z0-9][A-Za-z0-9_\-]{2,31}" value="{{.Alias}}"
+          aria-describedby="alias-hint{{if .Errors.alias}} alias-error{{end}}" {{if .Errors.alias}}aria-invalid="true"{{end}}>
+      </div>
+      <p class="hint" id="alias-hint">3–32 letters, digits, “-” or “_”. Leave empty for a random code.</p>
+      {{if .Errors.alias}}<p class="error" id="alias-error" role="alert">{{.Errors.alias}}</p>{{end}}
+    </div>
+    <button type="submit" class="btn btn-primary">Shorten</button>
+  </form>
+</section>
+<section class="totals" aria-label="Totals">
+  <div class="stat"><span class="stat-value" data-testid="total-links">{{num .Links}}</span><span class="stat-label">links</span></div>
+  <div class="stat"><span class="stat-value" data-testid="total-clicks">{{num .Clicks}}</span><span class="stat-label">clicks recorded</span></div>
+  {{if .DemoCode}}<div class="stat stat-link"><a href="/links/{{.DemoCode}}">See a demo stats page →</a></div>{{end}}
+</section>
+<section class="features" aria-labelledby="features-heading">
+  <h2 id="features-heading">What you get</h2>
+  <ul>
+    <li><strong>Fast 302 redirects</strong> — clicks are recorded in the background, never on the hot path.</li>
+    <li><strong>Click analytics</strong> — 14-day chart, top referrers, browsers and countries. No IP addresses stored.</li>
+    <li><strong>QR codes</strong> — a PNG for every link, ready for print.</li>
+    <li><strong>JSON API</strong> — <code>POST /api/links</code> with <code>{"url": "…"}</code>.</li>
+  </ul>
+</section>
+{{end}}{{end}}

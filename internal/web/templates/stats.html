@@ -1,0 +1,77 @@
+{{define "content"}}{{with .Page}}
+<section class="hero">
+  <p class="eyebrow">Link stats</p>
+  <h1><a href="{{.ShortURL}}" class="code-link">{{.ShortURL}}</a></h1>
+  <p class="lead">→ <a class="target" href="{{.Link.TargetURL}}" rel="noopener noreferrer">{{.Link.TargetURL}}</a></p>
+  <p class="meta">Created {{date .Link.CreatedAt}} ·
+    {{if .Link.Disabled}}<span class="badge badge-off">Disabled</span>{{else}}<span class="badge badge-on">Active</span>{{end}}</p>
+</section>
+{{if .Notice}}<p class="notice" role="status">{{.Notice}}</p>{{end}}
+<section class="grid-2">
+  <div class="card">
+    <h2>Total clicks</h2>
+    <p class="big-number" data-testid="total-clicks">{{num .Stats.Total}}</p>
+    <p class="hint">{{num .Chart.Total}} in the last 14 days (UTC)</p>
+  </div>
+  <figure class="card qr-card">
+    <img src="/links/{{.Link.Code}}/qr.png" width="140" height="140" alt="QR code for {{.ShortURL}}">
+    <figcaption><a href="/links/{{.Link.Code}}/qr.png" download="{{.Link.Code}}-qr.png">Download QR</a></figcaption>
+  </figure>
+</section>
+<section class="card" aria-labelledby="chart-heading">
+  <h2 id="chart-heading">Clicks per day</h2>
+  {{with .Chart}}
+  <svg class="chart" viewBox="0 0 {{f1 .Width}} {{f1 .Height}}" role="img" aria-labelledby="chart-heading chart-desc">
+    <desc id="chart-desc">Bar chart of clicks per day for the last 14 days. Busiest day: {{num .Max}} clicks.</desc>
+    <line class="axis" x1="0" x2="{{f1 .Width}}" y1="{{f1 .PlotHeight}}" y2="{{f1 .PlotHeight}}"/>
+    {{range .Bars}}<g><title>{{.Title}}</title>
+      <rect class="bar" x="{{f1 .X}}" y="{{f1 .Y}}" width="{{f1 .W}}" height="{{f1 .H}}" rx="2"/>
+      {{if .ShowLabel}}<text class="label" x="{{mid .X .W}}" y="{{f1 $.Page.Chart.Height}}" dy="-3">{{.Label}}</text>{{end}}
+    </g>{{end}}
+  </svg>
+  <details class="chart-data">
+    <summary>Show daily numbers</summary>
+    <table>
+      <thead><tr><th scope="col">Day (UTC)</th><th scope="col">Clicks</th></tr></thead>
+      <tbody>{{range .Bars}}<tr><td>{{.Label}}</td><td>{{num .Count}}</td></tr>{{end}}</tbody>
+    </table>
+  </details>
+  {{end}}
+</section>
+<section class="grid-3">
+  {{template "breakdown" (dict "Title" "Top referrers" "Rows" .Stats.Referrers "Total" .Stats.Total "Kind" "referrer")}}
+  {{template "breakdown" (dict "Title" "Browsers" "Rows" .Stats.Browsers "Total" .Stats.Total "Kind" "browser")}}
+  {{template "breakdown" (dict "Title" "Countries" "Rows" .Stats.Countries "Total" .Stats.Total "Kind" "country")}}
+</section>
+<section class="card manage" aria-labelledby="manage-heading">
+  <h2 id="manage-heading">Manage this link</h2>
+  <form method="post" action="/links/{{.Link.Code}}/manage" class="manage-form">
+    <div class="field">
+      <label for="token">Edit token</label>
+      <input id="token" name="token" type="password" autocomplete="off" required class="mono"
+        {{if .Error}}aria-invalid="true" aria-describedby="token-error"{{end}}>
+      {{if .Error}}<p class="error" id="token-error" role="alert">{{.Error}}</p>{{end}}
+    </div>
+    <div class="actions">
+      {{if .Link.Disabled}}<button class="btn" name="action" value="enable">Enable link</button>
+      {{else}}<button class="btn" name="action" value="disable">Disable link</button>{{end}}
+      <button class="btn btn-danger" name="action" value="delete" data-confirm="Delete this link and its click history? This cannot be undone.">Delete link</button>
+    </div>
+  </form>
+</section>
+{{end}}{{end}}
+
+{{define "breakdown"}}
+<div class="card">
+  <h2>{{.Title}}</h2>
+  {{if .Rows}}
+  <ul class="bars" data-testid="{{.Kind}}-list">
+    {{range .Rows}}<li>
+      <span class="bar-label">{{if eq $.Kind "country"}}{{flag .Key}}{{else}}{{.Key}}{{end}}</span>
+      <span class="bar-count">{{num .Count}}</span>
+      <svg class="bar-track" aria-hidden="true" focusable="false"><rect class="bar-fill" width="{{pct .Count $.Total}}%" height="100%" rx="3"/></svg>
+    </li>{{end}}
+  </ul>
+  {{else}}<p class="hint">No clicks yet.</p>{{end}}
+</div>
+{{end}}

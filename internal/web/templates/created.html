@@ -1,0 +1,29 @@
+{{define "content"}}{{with .Page}}
+<section class="hero">
+  <h1>Your short link is ready</h1>
+  <p class="lead">It redirects to <a class="target" href="{{.TargetURL}}" rel="noopener noreferrer">{{.TargetURL}}</a></p>
+</section>
+<section class="card created">
+  <div class="created-main">
+    <label for="short-url">Short URL</label>
+    <div class="copy-row">
+      <input id="short-url" type="text" readonly value="{{.ShortURL}}" data-testid="short-url">
+      <button type="button" class="btn btn-primary" data-copy="short-url">Copy</button>
+    </div>
+    <label for="edit-token">Edit token</label>
+    <div class="copy-row">
+      <input id="edit-token" type="text" readonly value="{{.EditToken}}" data-testid="edit-token" class="mono">
+      <button type="button" class="btn" data-copy="edit-token">Copy</button>
+    </div>
+    <p class="warning" role="note"><strong>Save the edit token now.</strong> It is shown only once and is the only way to disable or delete this link.</p>
+    <p class="actions">
+      <a class="btn" href="/links/{{.Code}}">View stats &amp; manage</a>
+      <a class="btn btn-ghost" href="/">Shorten another</a>
+    </p>
+  </div>
+  <figure class="qr">
+    <img src="/links/{{.Code}}/qr.png" width="200" height="200" alt="QR code for {{.ShortURL}}" data-testid="qr">
+    <figcaption><a href="/links/{{.Code}}/qr.png" download="{{.Code}}-qr.png">Download QR code</a></figcaption>
+  </figure>
+</section>
+{{end}}{{end}}
