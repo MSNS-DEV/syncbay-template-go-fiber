@@ -2,8 +2,8 @@
 
 ## Purpose
 
-A small, production-shaped link shortener written in Go with Fiber v2 and PostgreSQL. It shows how a
-Go service deploys on Syncbay: a single static binary in a distroless image, startup migrations,
+A small, production-shaped link shortener written in Go 1.27 with Fiber v2 and PostgreSQL. It shows how a
+Go service deploys on Syncbay: a single static binary in a `scratch` image, startup migrations,
 a `/health` probe, JSON logs and a graceful shutdown that drains background work.
 
 ## Features
@@ -109,7 +109,7 @@ JSON errors: `{"error": "<message>", "field": "<field>"}` with 400/401/404/409/4
 Parameterised queries only; strict input validation; edit tokens compared in constant time against
 their hash; per-IP rate limits on writes; CSP with a per-request nonce (`default-src 'self'`,
 `frame-ancestors 'none'`), `X-Content-Type-Options`, `Referrer-Policy`; body limit 16 KiB; runs as
-the distroless `nonroot` user. There are no cookies or sessions, so there is no CSRF surface: every
+the non-root user 65532. There are no cookies or sessions, so there is no CSRF surface: every
 mutation requires the edit token in the request body or header.
 
 ## Non-goals

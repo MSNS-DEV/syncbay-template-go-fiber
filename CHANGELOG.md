@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Built with Go 1.27 (`golang:1.27-alpine` builder), pgx v5.13 and fasthttp v1.80; govulncheck reports no
+  known vulnerabilities.
 - Short links from http/https URLs with optional custom aliases (case-insensitively unique,
   reserved words blocked) or 7-character random base62 codes.
 - 302 redirects with asynchronous click recording (bounded channel, single batching writer,

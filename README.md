@@ -1,6 +1,6 @@
 # Go Fiber URL Shortener
 
-A link shortener with click analytics and QR codes in a 21 MB image that idles at about 4 MB of RAM. Built with Go, Fiber and PostgreSQL.
+A link shortener with click analytics and QR codes in a 26 MB image that idles at about 4 MB of RAM. Built with Go, Fiber and PostgreSQL.
 
 ![Stats page of a short link: total clicks, a 14-day bar chart, top referrers, browsers and countries](docs/screenshots/stats.png)
 
@@ -31,7 +31,7 @@ Open <http://localhost:8080>. Set `APP_PORT=9000` to use another host port. Migr
 
 ## Local development without Docker
 
-You need Go 1.23+ and a PostgreSQL 16 database.
+You need Go 1.27+ and a PostgreSQL 16 database.
 
 ```bash
 cp .env.example .env            # then point DATABASE_URL at your database

@@ -1,7 +1,7 @@
 {
-  "imageSizeMB": 21.2,
-  "idleMemMB": 3.6,
-  "coldStartMs": 822,
+  "imageSizeMB": 25.7,
+  "idleMemMB": 3.7,
+  "coldStartMs": 837,
   "measuredAt": "2026-11-26",
-  "dockerBaseImages": ["golang:1.23-alpine", "scratch", "postgres:16-alpine"]
+  "dockerBaseImages": ["golang:1.27-alpine", "scratch", "postgres:16-alpine"]
 }

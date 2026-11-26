@@ -2,7 +2,7 @@
   "$schema": "https://syncbay.app/schemas/syncbay.v1.json",
   "name": "Go Fiber URL Shortener",
   "slug": "go-fiber",
-  "description": "Link shortener with click analytics and QR codes: Go 1.23, Fiber v2 and PostgreSQL in a 20 MB image.",
+  "description": "Link shortener with click analytics and QR codes: Go 1.27, Fiber v2 and PostgreSQL in a 26 MB image.",
   "port": 8080,
   "healthcheckPath": "/health",
   "services": [
