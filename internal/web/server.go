@@ -100,7 +100,7 @@ func New(d Deps) (*fiber.App, error) {
 		Max:        d.Config.RateLimitPerMinute,
 		Expiration: time.Minute,
 		KeyGenerator: func(c *fiber.Ctx) string {
-			return c.IP()
+			return clientIP(c, d.Config.ProxyHeader)
 		},
 		LimitReached: func(c *fiber.Ctx) error {
 			return fiber.NewError(fiber.StatusTooManyRequests, "Too many requests. Please wait a minute and try again.")

@@ -48,7 +48,7 @@ go run ./cmd/server
 | `BASE_URL` | derived from the request | Public origin for short links and QR codes, for example `https://sho.rt` |
 | `SEED_DEMO_DATA` | `false` | Seed demo links into an empty database (`true` in `.env.example` and compose) |
 | `RATE_LIMIT_PER_MINUTE` | `20` | Link-creation and management requests per client IP per minute |
-| `PROXY_HEADER` | empty | Header that carries the client IP behind a trusted proxy, for example `CF-Connecting-IP` |
+| `PROXY_HEADER` | empty (`CF-Connecting-IP` on Syncbay) | Header that carries the client IP behind a trusted proxy, for example `CF-Connecting-IP`. Without it every visitor behind the proxy shares one rate-limit bucket; `X-Forwarded-For` uses the right-most hop |
 | `DB_MAX_CONNS` | `5` | Size of the PostgreSQL pool |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn` or `error` |
 | `BRAND_NAME` | `Syncbay` | Name in the header |
