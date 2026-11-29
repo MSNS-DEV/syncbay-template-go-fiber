@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
 ## [1.0.0] - 2026-11-26
 
 ### Added
@@ -23,3 +25,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   graceful shutdown.
 - Scratch-based Docker image with a built-in `-healthcheck` probe, compose stack, Playwright e2e
   tests and CI.
+- Community health files (contributing guide, Contributor Covenant 2.1, security policy, issue
+  forms, pull request template) and a `release-announce` workflow that posts release notes to the
+  Announcements discussion category.
+
+### Security
+
+- The rate limiter keys on the right-most valid `X-Forwarded-For` hop, so rotating that header no
+  longer gives a fresh bucket per request; `syncbay.json` sets `PROXY_HEADER=CF-Connecting-IP` so
+  visitors behind the Syncbay edge no longer share one bucket.
+- Requires Go 1.27.4: govulncheck found reachable standard-library advisories in 1.27.0.

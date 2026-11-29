@@ -2,7 +2,13 @@
 
 A link shortener with click analytics and QR codes in a 26 MB image that idles at about 4 MB of RAM. Built with Go, Fiber and PostgreSQL.
 
-![Stats page of a short link: total clicks, a 14-day bar chart, top referrers, browsers and countries](docs/screenshots/stats.png)
+[![CI](https://github.com/MSNS-DEV/syncbay-template-go-fiber/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MSNS-DEV/syncbay-template-go-fiber/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/MSNS-DEV/syncbay-template-go-fiber)](https://github.com/MSNS-DEV/syncbay-template-go-fiber/releases)
+[![GitHub stars](https://img.shields.io/github/stars/MSNS-DEV/syncbay-template-go-fiber?style=flat)](https://github.com/MSNS-DEV/syncbay-template-go-fiber/stargazers)
+[![Discussions](https://img.shields.io/github/discussions/MSNS-DEV/syncbay-template-go-fiber)](https://github.com/MSNS-DEV/syncbay-template-go-fiber/discussions)
+
+![Home page in light mode](docs/screenshots/home-light.png)
 
 [![Deploy to Syncbay](https://syncbay.app/button.svg)](https://syncbay.app/new?template=MSNS-DEV/syncbay-template-go-fiber)
 
@@ -17,9 +23,9 @@ A link shortener with click analytics and QR codes in a 26 MB image that idles a
 - **Production basics:** `/health`, JSON request logs, graceful shutdown, startup migrations, per-IP rate limits, CSP and security headers, non-root scratch image.
 - **Accessible UI** that works without JavaScript. It is responsive from 360 px, has a dark mode with a toggle, and takes your brand name, logo and colour from env vars.
 
-| Home | Created link | Dark mode |
+| Click analytics | Created link | Dark mode |
 | --- | --- | --- |
-| ![Home page](docs/screenshots/home-light.png) | ![Short link with QR code and edit token](docs/screenshots/created.png) | ![Home page in dark mode](docs/screenshots/home-dark.png) |
+| ![Click analytics](docs/screenshots/stats.png) | ![Short link with QR code and edit token](docs/screenshots/created.png) | ![Home page in dark mode](docs/screenshots/home-dark.png) |
 
 ## Quick start
 
@@ -90,9 +96,29 @@ cd e2e && npm ci && npx playwright install chromium && E2E_BASE_URL=http://local
 
 The integration tests create their own schemas (`it_*`) in the database you point them at. The e2e tests run the main flow in a real browser: create a link, follow the redirect, see one click on the stats page, load the QR code, delete the link with its edit token and get a 404. They also check validation errors, dark mode and the 360 px layout, and save the screenshots in `docs/screenshots/`.
 
+## Measured footprint
+
+Measured on 2026-11-26 with Docker 29 on Linux; the raw numbers are in [`docs/metrics.json`](docs/metrics.json). Your hardware will give different numbers.
+
+| Metric | Value |
+| --- | --- |
+| Image size (`docker image inspect`) | 25.7 MB |
+| Idle memory, app container | 3.7 MB |
+| Cold start until `/health` answers 200 | 837 ms (0.8 s) |
+| Base images | `golang:1.27-alpine`, `scratch`, `postgres:16-alpine` |
+
+Image size is `docker image inspect --format '{{.Size}}'` divided by 10⁶. Idle memory is `docker stats --no-stream` for the app container after the stack is healthy, five requests and 60 s of idle time. Cold start is the time from `docker compose up -d app`, with the database services already healthy, until `/health` answers 200.
+
 ## Deploy on Syncbay
 
 Click **Deploy to Syncbay** above. `syncbay.json` asks the platform for a PostgreSQL database (`DATABASE_URL`), port 8080 and the `/health` check. Set `BASE_URL` to the public URL once your domain is attached, so short links and QR codes use it.
+
+## Community
+
+- **Questions and ideas:** [Discussions](https://github.com/MSNS-DEV/syncbay-template-go-fiber/discussions). Ask in Q&A, and share what you built in Show and tell.
+- **Bugs and feature requests:** [open an issue](https://github.com/MSNS-DEV/syncbay-template-go-fiber/issues/new/choose). New here? Try a [good first issue](https://github.com/MSNS-DEV/syncbay-template-go-fiber/labels/good%20first%20issue).
+- **Contributing:** read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+- **Security:** report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
